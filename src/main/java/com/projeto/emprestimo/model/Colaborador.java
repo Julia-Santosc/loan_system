@@ -21,6 +21,8 @@ public class Colaborador {
     @Column(nullable = false, unique = true)
     private String email;
 
+    private String cargo;
+
     @NotBlank(message = "O CEP é obrigatório")
     @Pattern(regexp = "\\d{8}",
             message = "O CEP deve ter 8 dígitos, sem traço")
