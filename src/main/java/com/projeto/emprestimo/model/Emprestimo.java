@@ -10,13 +10,11 @@ public class Emprestimo {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(nullable = false)
-    private  Equipamento equipamento;
+    @Column(nullable = false)
+    private Long equipamentoId;
 
-    @ManyToOne
-    @JoinColumn(nullable = false)
-    private Colaborador colaborador;
+    @Column(nullable = false)
+    private Long colaboradorId;
 
     @Column(nullable = false)
     private LocalDate dataEmprestimo;
@@ -26,9 +24,64 @@ public class Emprestimo {
 
     private LocalDate dataDevolucao;
 
-    public boolean isAtrasado() {
-        return dataDevolucao == null
-                && dataPrevistaDevolucao
-                .isBefore(LocalDate.now());
+    public Emprestimo(){ }
+
+    public Emprestimo(Long equipamentoId, Long colaboradorId, LocalDate hoje) {
+        this.equipamentoId = equipamentoId;
+        this.colaboradorId = colaboradorId;
+        this.dataEmprestimo = hoje;
+        this.dataPrevistaDevolucao = hoje.plusDays(14);
     }
+
+    public void devolver(LocalDate data){
+        if(dataDevolucao != null){
+            throw new IllegalStateException("Equipamento já devolvido!");
+        }
+        this.dataDevolucao = data;
+    }
+
+    public boolean estaAtrasadoEm(LocalDate data) {
+        return dataDevolucao == null && dataPrevistaDevolucao.isBefore(data);
+    }
+
+    public boolean isAtrasado() {
+        return estaAtrasadoEm(LocalDate.now());
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getEquipamentoId(){
+        return equipamentoId;
+    }
+
+    public void setEquipamentoId(Long equipamentoId){
+        this.equipamentoId = equipamentoId;
+    }
+
+    public Long getColaboradorId(){
+        return colaboradorId;
+    }
+
+    public void setColaboradorId(Long colaboradorId){
+        this.colaboradorId = colaboradorId;
+    }
+
+    public LocalDate getDataEmprestimo(){
+        return dataEmprestimo;
+    }
+
+    public LocalDate getDataPrevistaDevolucao(){
+        return dataPrevistaDevolucao;
+    }
+
+    public LocalDate getDataDevolucao(){
+        return dataDevolucao;
+    }
+
 }
